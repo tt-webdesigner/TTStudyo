@@ -35,18 +35,15 @@ export default function App() {
   const handleContactSubmit = async (e: FormEvent) => {
     e.preventDefault();
     
-    const body = new URLSearchParams({
-      'form-name': 'contact',
-      contactName,
-      contactBusiness,
-      contactEmail,
-      contactMessage,
-    }).toString();
-
-    await fetch('/', {
+    await fetch('https://formspree.io/f/mojzongj', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: contactName,
+        business: contactBusiness,
+        email: contactEmail,
+        message: contactMessage,
+      })
     });
 
     setIsSubmitted(true);
