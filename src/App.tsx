@@ -12,6 +12,29 @@ export default function App() {
   const [contactMessage, setContactMessage] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
 
+  // Dark mode state
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("theme");
+      if (saved) return saved === "dark";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  }, [isDark]);
+
+  const toggleDarkMode = () => setIsDark(!isDark);
+
   // Mouse move event for subtle parallax depth
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -50,12 +73,12 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAF8] text-[#1A1A1A] font-sans antialiased relative">
+    <div className="min-h-screen bg-bg text-txt font-sans antialiased relative">
       
       {/* Centered Hanging Minimalist Spider */}
       <div className="fixed top-0 left-1/2 -translate-x-1/2 z-50 pointer-events-none select-none flex flex-col items-center w-10">
         {/* Thin Silk Thread */}
-        <div className="w-[1px] bg-[#1A1A1A]/40 tr-spider-line shrink-0" />
+        <div className="w-[1px] bg-txt/40 tr-spider-line shrink-0" />
         {/* Spider SVG - perfectly attached to the thread */}
         <div className="tr-spider-body-wrap mt-[-1px] w-[22px] h-[18px] flex items-center justify-center shrink-0">
           <svg 
@@ -64,7 +87,7 @@ export default function App() {
             viewBox="0 0 24 20" 
             fill="none" 
             xmlns="http://www.w3.org/2000/svg" 
-            className="text-[#1A1A1A] rotate-180"
+            className="text-txt rotate-180"
           >
             {/* Left Legs */}
             <path d="M9,9 Q4,6 2,10" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
@@ -88,24 +111,32 @@ export default function App() {
       </div>
       
       {/* Absolute Transparent Header */}
-      <header className="absolute top-0 left-0 w-full z-40 bg-[#FAFAF8]/90 backdrop-blur-xs border-b border-gray-100">
+      <header className="absolute top-0 left-0 w-full z-40 bg-hbg backdrop-blur-xs border-b border-border">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           {/* Logo Brand Anchor */}
           <button 
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="font-sans text-sm font-medium tracking-tight text-[#1A1A1A] hover:opacity-70 transition-opacity"
+            className="font-sans text-sm font-medium tracking-tight text-txt hover:opacity-70 transition-opacity"
           >
             TT Stüdyo
           </button>
 
           {/* Centered Navigation */}
-          <nav className="flex items-center space-x-6 md:space-x-10 text-[11px] font-mono tracking-widest uppercase text-[#757575]">
+          <nav className="flex items-center space-x-6 md:space-x-8 text-[11px] font-mono tracking-widest uppercase text-muted">
             <button
               id="nav-contact-btn"
               onClick={() => scrollToSection("contact-section")}
               className="hover:text-txt transition-colors cursor-pointer"
             >
               İLETİŞİM
+            </button>
+            <button
+              onClick={toggleDarkMode}
+              className="hover:text-txt hover:border-txt transition-colors cursor-pointer border border-border px-2.5 py-0.5 text-[10px] tracking-widest"
+              style={{ borderRadius: "0px" }}
+              aria-label="Karanlık Modu Değiştir"
+            >
+              {isDark ? "GÜNDÜZ" : "GECE"}
             </button>
           </nav>
         </div>
@@ -124,40 +155,40 @@ export default function App() {
         >
 
           {/* Main Title display weight 300 */}
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-light font-sans tracking-tight text-[#1A1A1A] cursor-default transition-all duration-500 hover:opacity-60">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-light font-sans tracking-tight text-txt cursor-default transition-all duration-500 hover:opacity-60">
             TT Stüdyo
           </h1>
           
           {/* Slogan details */}
-          <p className="text-base md:text-lg font-light text-[#1a1a1b] tracking-normal cursor-default transition-all duration-500 hover:opacity-60">
+          <p className="text-base md:text-lg font-light text-txt tracking-normal cursor-default transition-all duration-500 hover:opacity-60">
             Bazı işletmeler için web tasarımı
           </p>
 
           {/* Contact Anchor */}
           <a 
             href="mailto:hello@ttstudyo.com"
-            className="text-base md:text-lg font-light text-[#1A1A1A] hover:opacity-60 transition-opacity block underline underline-offset-4"
+            className="text-base md:text-lg font-light text-txt hover:opacity-60 transition-opacity block underline underline-offset-4"
           >
             hello@ttstudyo.com
           </a>
 
           {/* Services List */}
-          <div className="mt-12 pt-8 border-t border-gray-200/50 max-w-sm mx-auto">
-            <ul className="space-y-3 text-sm font-light text-[#1A1A1A]">
+          <div className="mt-12 pt-8 border-t border-border/50 max-w-sm mx-auto">
+            <ul className="space-y-3 text-sm font-light text-txt">
               <li className="flex items-center justify-center space-x-2.5">
-                <span className="w-1.5 h-1.5 bg-[#1A1A1A] shrink-0"></span>
+                <span className="w-1.5 h-1.5 bg-txt shrink-0"></span>
                 <span className="tracking-wide">Web Tasarım yayın</span>
               </li>
               <li className="flex items-center justify-center space-x-2.5">
-                <span className="w-1.5 h-1.5 bg-[#1A1A1A] shrink-0"></span>
+                <span className="w-1.5 h-1.5 bg-txt shrink-0"></span>
                 <span className="tracking-wide">İçerik yönetim sistemleri</span>
               </li>
               <li className="flex items-center justify-center space-x-2.5">
-                <span className="w-1.5 h-1.5 bg-[#1A1A1A] shrink-0"></span>
+                <span className="w-1.5 h-1.5 bg-txt shrink-0"></span>
                 <span className="tracking-wide">Arayüz tasarımı (UI)</span>
               </li>
               <li className="flex items-center justify-center space-x-2.5">
-                <span className="w-1.5 h-1.5 bg-[#1A1A1A] shrink-0"></span>
+                <span className="w-1.5 h-1.5 bg-txt shrink-0"></span>
                 <span className="tracking-wide">Kullanıcı deneyimi (UX)</span>
               </li>
             </ul>
@@ -169,7 +200,7 @@ export default function App() {
           <button 
             id="explore-down-arrow"
             onClick={() => scrollToSection("contact-section")}
-            className="font-mono text-[9px] uppercase tracking-widest text-[#757575] hover:text-[#1A1A1A] transition-colors"
+            className="font-mono text-[9px] uppercase tracking-widest text-muted hover:text-txt transition-colors"
           >
             İletişim ↓
           </button>
@@ -179,26 +210,26 @@ export default function App() {
       {/* Classic Pure Minimalist Contact section */}
       <section 
         id="contact-section" 
-        className="py-32 border-t border-gray-200 bg-[#FAFAF8]"
+        className="py-32 border-t border-border bg-bg"
       >
         <div className="max-w-4xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-16">
                     {/* Left instructions col */}
           <div className="md:col-span-5 space-y-6">
             <div>
-              <span className="font-mono text-xs text-[#757575] tracking-widest uppercase">
+              <span className="font-mono text-xs text-muted tracking-widest uppercase">
                 01 / İLETİŞİM
               </span>
-              <h2 className="text-3xl font-sans font-light tracking-tight mt-3 text-[#1A1A1A]">
+              <h2 className="text-3xl font-sans font-light tracking-tight mt-3 text-txt">
                 Birlikte Tasarlayalım.
               </h2>
             </div>
             
-            <p className="text-xs text-[#757575] leading-relaxed font-light">
+            <p className="text-xs text-muted leading-relaxed font-light">
               Eğer işletmeniz için karmaşadan uzak, dürüst ve estetik bir dijital 
               duruş arzuluyorsanız bizimle irtibata geçin. Görüşmelerimiz 30 dakika sürmekte olup ücretsizdir.
             </p>
 
-            <div className="space-y-1 pt-4 text-xs font-mono text-[#757575] tracking-tight">
+            <div className="space-y-1 pt-4 text-xs font-mono text-muted tracking-tight">
               <p>Kültür Mahallesi,</p>
               <p>Beşiktaş, İstanbul</p>
               <p className="text-txt underline pt-2">hello@ttstudyo.com</p>
@@ -222,7 +253,7 @@ export default function App() {
               <div className="space-y-6">
                 {/* Name */}
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-[#757575] mb-2">
+                  <label className="block font-mono text-[10px] uppercase text-muted mb-2">
                     Adınız & Soyadınız *
                   </label>
                   <input
@@ -231,14 +262,14 @@ export default function App() {
                     required
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
-                    className="w-full bg-transparent text-[#1A1A1A] font-light text-sm pb-1 border-b border-gray-300 focus:border-[#1A1A1A] transition-all"
+                    className="w-full bg-transparent text-txt font-light text-sm pb-1 border-b border-border focus:border-txt transition-all"
                     style={{ borderRadius: "0px" }}
                   />
                 </div>
 
                 {/* Business Name */}
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-[#757575] mb-2">
+                  <label className="block font-mono text-[10px] uppercase text-muted mb-2">
                     İşletme Adınız
                   </label>
                   <input
@@ -246,14 +277,14 @@ export default function App() {
                     type="text"
                     value={contactBusiness}
                     onChange={(e) => setContactBusiness(e.target.value)}
-                    className="w-full bg-transparent text-[#1A1A1A] font-light text-sm pb-1 border-b border-gray-300 focus:border-[#1A1A1A] transition-all"
+                    className="w-full bg-transparent text-txt font-light text-sm pb-1 border-b border-border focus:border-txt transition-all"
                     style={{ borderRadius: "0px" }}
                   />
                 </div>
 
                 {/* Email */}
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-[#757575] mb-2">
+                  <label className="block font-mono text-[10px] uppercase text-muted mb-2">
                     E-posta Adresiniz *
                   </label>
                   <input
@@ -262,14 +293,14 @@ export default function App() {
                     required
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
-                    className="w-full bg-transparent text-[#1A1A1A] font-light text-sm pb-1 border-b border-gray-300 focus:border-[#1A1A1A] transition-all"
+                    className="w-full bg-transparent text-txt font-light text-sm pb-1 border-b border-border focus:border-txt transition-all"
                     style={{ borderRadius: "0px" }}
                   />
                 </div>
 
                 {/* Message */}
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-[#757575] mb-2">
+                  <label className="block font-mono text-[10px] uppercase text-muted mb-2">
                     İşletme vizyonunuzu ve neleri sadeleştirmek istediğinizi özetleyin
                   </label>
                   <textarea
@@ -277,7 +308,7 @@ export default function App() {
                     rows={3}
                     value={contactMessage}
                     onChange={(e) => setContactMessage(e.target.value)}
-                    className="w-full bg-transparent text-[#1A1A1A] font-light text-sm pb-1 border-b border-gray-300 focus:border-[#1A1A1A] transition-all resize-none"
+                    className="w-full bg-transparent text-txt font-light text-sm pb-1 border-b border-border focus:border-txt transition-all resize-none"
                     style={{ borderRadius: "0px" }}
                   />
                 </div>
@@ -285,7 +316,7 @@ export default function App() {
                 <button
                   id="submit-contact-form-btn"
                   type="submit"
-                  className="w-full border border-[#1A1A1A] text-[#1A1A1A] font-mono text-xs uppercase py-3 hover:bg-[#1A1A1A] hover:text-[#FAFAF8] transition-all"
+                  className="w-full border border-txt text-txt font-mono text-xs uppercase py-3 hover:bg-txt hover:text-bg transition-all"
                   style={{ borderRadius: "0px" }}
                 >
                   İLETİŞİM FORMUNU GÖNDER
@@ -298,7 +329,7 @@ export default function App() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#FAFAF8] border-t border-gray-200 py-12 text-center text-[#757575] text-[10px] font-mono tracking-widest uppercase">
+      <footer className="bg-bg border-t border-border py-12 text-center text-muted text-[10px] font-mono tracking-widest uppercase">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <span>KÜLTÜR MAHALLESİ, BEŞİKTAŞ / İSTANBUL</span>
           <span>© 2026 TT STÜDYO</span>
