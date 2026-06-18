@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="6" fill="#1A1A1A"/>
+  <!-- Centered, rotated spider matching the exact design used in the footer and main layout -->
+  <g transform="translate(4, 4) rotate(180, 12, 12)">
+    <!-- Left Legs -->
+    <path d="M9,9 Q4,6 2,10" stroke="#FAFAF8" stroke-width="1.2" stroke-linecap="round" fill="none" />
+    <path d="M9,10 Q3,8 1,13" stroke="#FAFAF8" stroke-width="1.2" stroke-linecap="round" fill="none" />
+    <path d="M9,11 Q3,11 1,16" stroke="#FAFAF8" stroke-width="1.2" stroke-linecap="round" fill="none" />
+    <path d="M9,12 Q4,14 3,18" stroke="#FAFAF8" stroke-width="1.2" stroke-linecap="round" fill="none" />
+
+    <!-- Right Legs -->
+    <path d="M15,9 Q20,6 22,10" stroke="#FAFAF8" stroke-width="1.2" stroke-linecap="round" fill="none" />
+    <path d="M15,10 Q21,8 23,13" stroke="#FAFAF8" stroke-width="1.2" stroke-linecap="round" fill="none" />
+    <path d="M15,11 Q21,11 23,16" stroke="#FAFAF8" stroke-width="1.2" stroke-linecap="round" fill="none" />
+    <path d="M15,12 Q20,14 21,18" stroke="#FAFAF8" stroke-width="1.2" stroke-linecap="round" fill="none" />
+
+    <!-- Body -->
+    <rect x="10" y="8" width="4" height="6" rx="2" fill="#FAFAF8" />
+    <circle cx="12" cy="6" r="1.5" fill="#FAFAF8" />
+  </g>
+</svg>
