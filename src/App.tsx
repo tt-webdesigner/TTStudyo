@@ -32,17 +32,24 @@ export default function App() {
     }
   };
 
-  const handleContactSubmit = (e: FormEvent) => {
+  const handleContactSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!contactName || !contactEmail) return;
+    
+    const body = new URLSearchParams({
+      'form-name': 'contact',
+      contactName,
+      contactBusiness,
+      contactEmail,
+      contactMessage,
+    }).toString();
+
+    await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body
+    });
+
     setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setContactName("");
-      setContactBusiness("");
-      setContactEmail("");
-      setContactMessage("");
-    }, 5000);
   };
 
   return (
