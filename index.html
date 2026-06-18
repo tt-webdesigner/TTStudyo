@@ -6,6 +6,12 @@
     <title>My Google AI Studio App</title>
   </head>
   <body>
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="contactName" />
+      <input type="text" name="contactBusiness" />
+      <input type="email" name="contactEmail" />
+      <textarea name="contactMessage"></textarea>
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
