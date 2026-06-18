@@ -1,0 +1,6 @@
+{
+  "name": "TT Studyo",
+  "description": "Minimalist digital design portfolio page inspired by Dieter Rams philosophy for local businesses in Istanbul.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
